@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StilAsistanı AI | Kişisel Giyim Danışmanınız</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Embedded CSS -->
+    <style>
+:root {
+    --bg-dark: #0f172a;
+    --bg-card: rgba(15, 23, 42, 0.85);
+    --accent-primary: #8b5cf6;
+    --accent-secondary: #ec4899;
+    --accent-vibrant: #3b82f6;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --border-glass: rgba(255, 255, 255, 0.15);
+    --gradient-primary: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%);
+    --gradient-vibrant: linear-gradient(135deg, #f472b6 0%, #fb923c 100%);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.ambient-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(-45deg, #0f172a, #1e1b4b, #312e81, #1e1b4b);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    z-index: -1;
+}
+
+.ambient-glow::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 20% 30%, rgba(59, 130, 246, 0.15), transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(236, 72, 153, 0.15), transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.1), transparent 50%);
+    pointer-events: none;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 5%;
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--border-glass);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.logo i { color: var(--accent-primary); }
+
+.ai-badge {
+    background: var(--gradient-primary);
+    color: white;
+    font-size: 0.7rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    vertical-align: middle;
+}
+
+.weather-widget {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    background: var(--bg-card);
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    border: 1px solid var(--border-glass);
+    font-size: 0.9rem;
+}
+
+.weather-widget i { color: #fbbf24; font-size: 1.2rem; }
+
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 3rem 5%;
+}
+
+#hero { text-align: center; margin-bottom: 4rem; }
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+}
+
+.text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.glass-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border-glass);
+    border-radius: 24px;
+    padding: 2.5rem;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+
+.form-group { margin-bottom: 2rem; }
+
+.form-group label {
+    display: block;
+    margin-bottom: 1rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 1rem;
+}
+
+.option-card {
+    background: rgba(15, 23, 42, 0.5);
+    border: 2px solid var(--border-glass);
+    border-radius: 16px;
+    padding: 1.2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-weight: 500;
+}
+
+.option-card:hover {
+    border-color: var(--accent-primary);
+    transform: translateY(-5px);
+}
+
+.option-card.active {
+    border-color: var(--accent-primary);
+    background: rgba(139, 92, 246, 0.1);
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.2);
+}
+
+.option-card .emoji { font-size: 1.8rem; }
+
+.form-row { display: flex; gap: 1.5rem; margin-bottom: 2rem; }
+.flex-1 { flex: 1; }
+
+.glass-input {
+    width: 100%;
+    background: rgba(15, 23, 42, 0.5);
+    border: 1px solid var(--border-glass);
+    border-radius: 12px;
+    padding: 0.8rem 1rem;
+    color: white;
+    font-family: inherit;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.glass-input:focus { border-color: var(--accent-primary); }
+
+.btn-primary {
+    background: var(--gradient-primary);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(236, 72, 153, 0.3);
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 1px solid var(--border-glass);
+    color: var(--text-secondary);
+    border-radius: 12px;
+    padding: 0.8rem 1.5rem;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.btn-secondary:hover {
+    border-color: var(--text-primary);
+    color: var(--text-primary);
+}
+
+.hidden { display: none; }
+
+.result-header { text-align: center; margin-bottom: 3rem; }
+
+.result-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 2rem;
+}
+
+.outfit-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+#outfitImagePlaceholder {
+    font-size: 5rem;
+    color: var(--accent-primary);
+    margin-bottom: 2rem;
+    opacity: 0.5;
+}
+
+.color-palette { display: flex; gap: 10px; margin-top: 2rem; }
+
+.color-swatch {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid var(--border-glass);
+}
+
+.details-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.detail-item { display: flex; align-items: flex-start; gap: 1.2rem; }
+
+.detail-item i {
+    font-size: 1.5rem;
+    color: var(--accent-primary);
+    background: rgba(139, 92, 246, 0.1);
+    padding: 12px;
+    border-radius: 12px;
+}
+
+.detail-item h4 {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.detail-item p { font-size: 1.1rem; font-weight: 500; }
+
+.tip-card { padding: 1.5rem; background: rgba(139, 92, 246, 0.05); }
+
+.tip-card h4 {
+    margin-bottom: 0.5rem;
+    color: var(--accent-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+#result-section:not(.hidden) { animation: fadeIn 0.8s ease forwards; }
+
+@media (max-width: 768px) {
+    .result-grid { grid-template-columns: 1fr; }
+    .hero-title { font-size: 2.5rem; }
+}
+    </style>
+    
+    <!-- Icon Library -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body class="dark-theme">
+    <div class="ambient-glow"></div>
+
+    <nav class="navbar">
+        <div class="logo">
+            <i class="ph ph-t-shirt"></i>
+            StilAsistanı <span class="ai-badge">AI</span>
+        </div>
+        <div class="weather-widget" id="weatherWidget">
+            <i class="ph ph-cloud-sun"></i>
+            <span id="weatherTemp">--°C</span>
+            <span id="weatherCity">Konum Alınıyor...</span>
+        </div>
+    </nav>
+
+    <main id="app-container">
+        <!-- Hero Section -->
+        <section id="hero">
+            <h1 class="hero-title">Bugün <span class="text-gradient">Ne Giymeli?</span></h1>
+            <p class="hero-subtitle">Hava durumuna, ruh haline ve tarzına göre senin için en ideal kombini hazırlayalım.</p>
+        </section>
+
+        <!-- Form Section -->
+        <section id="form-section">
+            <div class="glass-card form-card">
+                <form id="styleForm">
+                    <!-- Step 0: Gender Selection -->
+                    <div class="form-group">
+                        <label>Kimin için kombin bakıyoruz?</label>
+                        <div class="options-grid gender-grid">
+                            <div class="option-card active" data-value="woman">
+                                <span class="emoji">👩</span>
+                                <span>Kadın</span>
+                            </div>
+                            <div class="option-card" data-value="man">
+                                <span class="emoji">👨</span>
+                                <span>Erkek</span>
+                            </div>
+                            <div class="option-card" data-value="child">
+                                <span class="emoji">🧒</span>
+                                <span>Çocuk</span>
+                            </div>
+                        </div>
+                        <input type="hidden" id="genderInput" value="woman">
+                    </div>
+
+                    <!-- Step 1: Mood -->
+                    <div class="form-group">
+                        <label>Bugün nasıl hissediyorsun?</label>
+                        <div class="options-grid mood-grid">
+                            <div class="option-card active" data-value="energetic">
+                                <span class="emoji">⚡</span>
+                                <span>Enerjik</span>
+                            </div>
+                            <div class="option-card" data-value="relaxed">
+                                <span class="emoji">☁️</span>
+                                <span>Rahat</span>
+                            </div>
+                            <div class="option-card" data-value="professional">
+                                <span class="emoji">💼</span>
+                                <span>Profesyonel</span>
+                            </div>
+                            <div class="option-card" data-value="romantic">
+                                <span class="emoji">💖</span>
+                                <span>Romantik</span>
+                            </div>
+                        </div>
+                        <input type="hidden" id="moodInput" value="energetic">
+                    </div>
+
+                    <!-- Step 2: Style -->
+                    <div class="form-group">
+                        <label>Genel tarzın nedir?</label>
+                        <div class="options-grid style-grid">
+                            <div class="option-card active" data-value="minimalist">Minimalist</div>
+                            <div class="option-card" data-value="streetwear">Sokak Modası</div>
+                            <div class="option-card" data-value="classic">Klasik</div>
+                            <div class="option-card" data-value="bohemian">Bohem</div>
+                        </div>
+                        <input type="hidden" id="styleInput" value="minimalist">
+                    </div>
+
+                    <!-- Step 3: Age & Body -->
+                    <div class="form-row">
+                        <div class="form-group flex-1">
+                            <label for="ageRange">Yaş Aralığı</label>
+                            <select id="ageRange" class="glass-input">
+                                <option value="0-18">18 ve Altı</option>
+                                <option value="18-25">18-25</option>
+                                <option value="26-35">26-35</option>
+                                <option value="36-45">36-45</option>
+                                <option value="46+">46+</option>
+                            </select>
+                        </div>
+                        <div class="form-group flex-1">
+                            <label for="bodyType">Fiziksel Özellik</label>
+                            <select id="bodyType" class="glass-input">
+                                <option value="slim">İnce / Atletik</option>
+                                <option value="average">Orta</option>
+                                <option value="plus">Kıvrımlı / Kalıplı</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary large-btn" id="submitBtn">
+                        Kombinimi Oluştur <i class="ph ph-sparkle"></i>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Result Section (Hidden by default) -->
+        <section id="result-section" class="hidden">
+            <div class="result-container">
+                <div class="result-header">
+                    <h2>Senin İçin <span class="text-gradient">Günün Kombini</span></h2>
+                    <p id="resultIntro">Harika bir seçim! İşte bugünkü stil önerin:</p>
+                </div>
+
+                <div class="result-grid">
+                    <!-- Visual Side -->
+                    <div class="result-visual">
+                        <div class="glass-card outfit-card">
+                            <div id="outfitImagePlaceholder">
+                                <i class="ph ph-coat-hanger"></i>
+                            </div>
+                            <div class="color-palette" id="colorPalette">
+                                <!-- Colors injected by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Details Side -->
+                    <div class="result-details">
+                        <div class="glass-card details-card">
+                            <div class="detail-item">
+                                <i class="ph ph-t-shirt"></i>
+                                <div>
+                                    <h4>Üst Giyim</h4>
+                                    <p id="topWear">--</p>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <i class="ph ph-pants"></i>
+                                <div>
+                                    <h4>Alt Giyim</h4>
+                                    <p id="bottomWear">--</p>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <i class="ph ph-sneaker-move"></i>
+                                <div>
+                                    <h4>Ayakkabı</h4>
+                                    <p id="shoes">--</p>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <i class="ph ph-watch"></i>
+                                <div>
+                                    <h4>Aksesuar</h4>
+                                    <p id="accessories">--</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card tip-card">
+                            <h4><i class="ph ph-lightbulb"></i> Stil İpucu</h4>
+                            <p id="styleTip">--</p>
+                        </div>
+
+                        <button class="btn-secondary" id="resetBtn">
+                            <i class="ph ph-arrow-counter-clockwise"></i> Yeniden Dene
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+document.addEventListener('DOMContentLoaded', () => {
+    const styleForm = document.getElementById('styleForm');
+    const genderInput = document.getElementById('genderInput');
+    const moodInput = document.getElementById('moodInput');
+    const styleInput = document.getElementById('styleInput');
+    const optionCards = document.querySelectorAll('.option-card');
+    const weatherTemp = document.getElementById('weatherTemp');
+    const weatherCity = document.getElementById('weatherCity');
+    const formSection = document.getElementById('form-section');
+    const resultSection = document.getElementById('result-section');
+    const heroSection = document.getElementById('hero');
+    const topWear = document.getElementById('topWear');
+    const bottomWear = document.getElementById('bottomWear');
+    const shoes = document.getElementById('shoes');
+    const accessories = document.getElementById('accessories');
+    const styleTip = document.getElementById('styleTip');
+    const colorPalette = document.getElementById('colorPalette');
+
+    let currentWeather = { temp: 20, condition: 'Clear', city: 'İstanbul' };
+
+    function initWeather() {
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(position => {
+                const { latitude, longitude } = position.coords;
+                fetchWeather(latitude, longitude);
+            }, () => {
+                updateWeatherDisplay(currentWeather.temp, currentWeather.city);
+            });
+        }
+    }
+
+    async function fetchWeather(lat, lon) {
+        try {
+            const mockTemps = [12, 18, 24, 8, 15];
+            const randomTemp = mockTemps[Math.floor(Math.random() * mockTemps.length)];
+            currentWeather.temp = randomTemp;
+            updateWeatherDisplay(randomTemp, "Lokal Konum");
+        } catch (error) { console.error("Weather error:", error); }
+    }
+
+    function updateWeatherDisplay(temp, city) {
+        weatherTemp.textContent = `${temp}°C`;
+        weatherCity.textContent = city;
+    }
+
+    optionCards.forEach(card => {
+        card.addEventListener('click', () => {
+            const parent = card.parentElement;
+            parent.querySelectorAll('.option-card').forEach(c => c.classList.remove('active'));
+            card.classList.add('active');
+            if (parent.classList.contains('mood-grid')) moodInput.value = card.dataset.value;
+            else if (parent.classList.contains('style-grid')) styleInput.value = card.dataset.value;
+            else if (parent.classList.contains('gender-grid')) genderInput.value = card.dataset.value;
+        });
+    });
+
+    styleForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        generateRecommendation({
+            gender: genderInput.value, mood: moodInput.value, style: styleInput.value,
+            age: document.getElementById('ageRange').value,
+            body: document.getElementById('bodyType').value,
+            temp: currentWeather.temp
+        });
+    });
+
+    function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+    const colorPools = {
+        energetic: {
+            minimalist: [["#ef4444","#f97316","#fbbf24","#fde68a","#1e293b"],["#dc2626","#f59e0b","#10b981","#f1f5f9","#334155"],["#e11d48","#fb923c","#facc15","#e2e8f0","#0f172a"],["#f43f5e","#fb7185","#fbbf24","#fef3c7","#0f172a"],["#ef4444","#14b8a6","#fbbf24","#ecfdf5","#1e293b"],["#dc2626","#06b6d4","#f59e0b","#f0fdfa","#334155"],["#e11d48","#8b5cf6","#fbbf24","#f5f3ff","#0f172a"]],
+            streetwear: [["#8b5cf6","#ec4899","#06b6d4","#fbbf24","#18181b"],["#a855f7","#f43f5e","#22d3ee","#fde047","#1e1e1e"],["#7c3aed","#fb7185","#2dd4bf","#fcd34d","#0c0a09"],["#6d28d9","#f472b6","#0ea5e9","#a3e635","#171717"],["#9333ea","#e11d48","#14b8a6","#facc15","#09090b"],["#7e22ce","#be123c","#0891b2","#84cc16","#0a0a0a"],["#6366f1","#db2777","#06b6d4","#eab308","#18181b"]],
+            classic: [["#dc2626","#1e3a5f","#f8fafc","#b91c1c","#0f172a"],["#991b1b","#1e40af","#f1f5f9","#e11d48","#111827"],["#b91c1c","#1d4ed8","#ffffff","#9f1239","#1e293b"],["#c2410c","#1e3a5f","#fafaf9","#9a3412","#0c0a09"],["#dc2626","#0c4a6e","#f8fafc","#7f1d1d","#082f49"],["#991b1b","#312e81","#eef2ff","#be123c","#1e1b4b"],["#b91c1c","#0e7490","#ecfeff","#9f1239","#164e63"]],
+            bohemian: [["#f97316","#eab308","#22c55e","#e879f9","#451a03"],["#ea580c","#facc15","#16a34a","#d946ef","#78350f"],["#fb923c","#a3e635","#14b8a6","#c084fc","#3b0764"],["#f59e0b","#84cc16","#0d9488","#a855f7","#422006"],["#d97706","#65a30d","#0f766e","#9333ea","#713f12"],["#b45309","#4d7c0f","#115e59","#7e22ce","#78350f"],["#f97316","#15803d","#0891b2","#a21caf","#451a03"]]
+        },
+        relaxed: {
+            minimalist: [["#e2e8f0","#94a3b8","#cbd5e1","#f1f5f9","#64748b"],["#d1d5db","#9ca3af","#e5e7eb","#f9fafb","#6b7280"],["#c7d2fe","#a5b4fc","#e0e7ff","#eef2ff","#818cf8"],["#dbeafe","#93c5fd","#bfdbfe","#eff6ff","#60a5fa"],["#ccfbf1","#5eead4","#99f6e4","#f0fdfa","#2dd4bf"],["#e0e7ff","#a5b4fc","#c7d2fe","#eef2ff","#6366f1"],["#d1fae5","#6ee7b7","#a7f3d0","#ecfdf5","#34d399"]],
+            streetwear: [["#a78bfa","#c4b5fd","#5eead4","#fde68a","#334155"],["#8b5cf6","#c084fc","#2dd4bf","#fcd34d","#1e293b"],["#7c3aed","#d8b4fe","#99f6e4","#fef08a","#475569"],["#818cf8","#a5b4fc","#67e8f9","#fde68a","#334155"],["#a78bfa","#ddd6fe","#a7f3d0","#fef9c3","#1e293b"],["#6366f1","#e0e7ff","#99f6e4","#fef3c7","#475569"],["#8b5cf6","#f0abfc","#5eead4","#fde047","#334155"]],
+            classic: [["#d4c5a9","#8b7355","#f5f0e1","#c9b896","#5c4a2e"],["#bfae8e","#a0876c","#f0e8d6","#d6c9a8","#6b5b3a"],["#e8dcc8","#9c8b6e","#faf6ed","#c2b08a","#4a3f2d"],["#ddd0ba","#b8a080","#f7f2ea","#cfc0a8","#665840"],["#cdb99a","#a89070","#f5efe6","#c4b494","#5a4b35"],["#e0d5c0","#988568","#faf5ef","#c8b89a","#4e4030"],["#d8cbb5","#9e8e72","#f8f3ec","#c0af92","#544738"]],
+            bohemian: [["#fbbf24","#a7f3d0","#fca5a5","#ddd6fe","#78350f"],["#f59e0b","#6ee7b7","#fda4af","#c4b5fd","#451a03"],["#fcd34d","#86efac","#fb7185","#a78bfa","#92400e"],["#fde68a","#bbf7d0","#fecdd3","#e9d5ff","#713f12"],["#fef08a","#d1fae5","#ffe4e6","#f5d0fe","#854d0e"],["#fef3c7","#a7f3d0","#fce7f3","#ddd6fe","#78350f"],["#fde68a","#99f6e4","#fbcfe8","#c4b5fd","#92400e"]]
+        },
+        professional: {
+            minimalist: [["#1e293b","#475569","#f8fafc","#0f172a","#e2e8f0"],["#111827","#374151","#f9fafb","#1f2937","#d1d5db"],["#0c4a6e","#0369a1","#f0f9ff","#075985","#e0f2fe"],["#1e1b4b","#3730a3","#eef2ff","#312e81","#c7d2fe"],["#164e63","#0e7490","#ecfeff","#155e75","#a5f3fc"],["#1c1917","#44403c","#fafaf9","#292524","#d6d3d1"],["#0f172a","#334155","#f1f5f9","#1e293b","#cbd5e1"]],
+            streetwear: [["#18181b","#3f3f46","#fafafa","#27272a","#a1a1aa"],["#171717","#404040","#f5f5f5","#262626","#a3a3a3"],["#1c1917","#44403c","#fafaf9","#292524","#a8a29e"],["#09090b","#27272a","#e4e4e7","#18181b","#71717a"],["#0a0a0a","#262626","#e5e5e5","#171717","#737373"],["#0c0a09","#292524","#e7e5e4","#1c1917","#78716c"],["#111827","#1f2937","#e5e7eb","#030712","#6b7280"]],
+            classic: [["#1e3a5f","#b8860b","#f5f5dc","#2c3e50","#d4af37"],["#1a365d","#c6980a","#fffdd0","#2d3748","#daa520"],["#0c2340","#bf9b30","#f5f0e1","#1b2a49","#c5a55a"],["#1e293b","#92400e","#fefce8","#0f172a","#b45309"],["#0c4a6e","#854d0e","#fef3c7","#082f49","#a16207"],["#14532d","#713f12","#fef9c3","#052e16","#854d0e"],["#312e81","#78350f","#fffbeb","#1e1b4b","#92400e"]],
+            bohemian: [["#92400e","#78350f","#fef3c7","#451a03","#fde68a"],["#7c2d12","#6b3410","#fff7ed","#431407","#fed7aa"],["#854d0e","#713f12","#fefce8","#422006","#fef08a"],["#6b3a10","#5c3310","#fdf6e3","#3b1a06","#fcd9a0"],["#8b4513","#654321","#f5f0e1","#4a2d0a","#deb887"],["#704214","#5b3a14","#faf5eb","#3e1e04","#e8c580"],["#7a3b0e","#6a3412","#fff8f0","#4b2008","#f5d4a0"]]
+        },
+        romantic: {
+            minimalist: [["#fce7f3","#f9a8d4","#fbcfe8","#fdf2f8","#ec4899"],["#ffe4e6","#fda4af","#fecdd3","#fff1f2","#f43f5e"],["#fae8ff","#f0abfc","#f5d0fe","#fdf4ff","#d946ef"],["#fdf2f8","#f9a8d4","#fce7f3","#fce7f3","#db2777"],["#fff1f2","#fecdd3","#ffe4e6","#ffe4e6","#e11d48"],["#fdf4ff","#e879f9","#f5d0fe","#fae8ff","#c026d3"],["#fce7f3","#f472b6","#fbcfe8","#fdf2f8","#be185d"]],
+            streetwear: [["#ec4899","#f472b6","#a78bfa","#fbbf24","#1e1e1e"],["#db2777","#f9a8d4","#8b5cf6","#f59e0b","#18181b"],["#be185d","#f0abfc","#7c3aed","#fcd34d","#0a0a0a"],["#e11d48","#fb7185","#818cf8","#facc15","#171717"],["#c026d3","#e879f9","#6366f1","#fde047","#09090b"],["#a21caf","#d946ef","#4f46e5","#fef08a","#18181b"],["#9333ea","#c084fc","#ec4899","#fbbf24","#0a0a0a"]],
+            classic: [["#be185d","#9f1239","#fce7f3","#831843","#fda4af"],["#9d174d","#881337","#fff1f2","#701a35","#f9a8d4"],["#a21caf","#86198f","#fdf4ff","#701a75","#f0abfc"],["#9f1239","#881337","#fce7f3","#4c0519","#fda4af"],["#be185d","#701a35","#fff1f2","#831843","#fecdd3"],["#86198f","#6b21a8","#fae8ff","#581c87","#e9d5ff"],["#9d174d","#831843","#fdf2f8","#500724","#f9a8d4"]],
+            bohemian: [["#f472b6","#c084fc","#a7f3d0","#fda4af","#7e22ce"],["#f9a8d4","#d8b4fe","#86efac","#fecdd3","#6b21a8"],["#fb7185","#e879f9","#6ee7b7","#fca5a5","#9333ea"],["#f0abfc","#c084fc","#99f6e4","#fbcfe8","#7c3aed"],["#ec4899","#a855f7","#5eead4","#fce7f3","#6d28d9"],["#d946ef","#8b5cf6","#2dd4bf","#fae8ff","#5b21b6"],["#e879f9","#a78bfa","#34d399","#f5d0fe","#4c1d95"]]
+        }
+    };
+
+    const tempAccents = {
+        cold:  ["#3b82f6","#1e40af","#0284c7","#1d4ed8","#2563eb","#0369a1","#1e3a5f","#475569","#6366f1","#4338ca"],
+        mild:  ["#10b981","#059669","#14b8a6","#0d9488","#22c55e","#16a34a","#65a30d","#84cc16","#34d399","#2dd4bf"],
+        hot:   ["#f59e0b","#f97316","#ef4444","#dc2626","#ea580c","#d97706","#b45309","#fbbf24","#fb923c","#f43f5e"]
+    };
+    const genderAccents = {
+        woman: ["#ec4899","#f472b6","#db2777","#f9a8d4","#be185d","#d946ef","#a855f7","#fda4af","#f0abfc","#c084fc"],
+        man:   ["#3b82f6","#1e40af","#475569","#1e293b","#0f172a","#334155","#0284c7","#1d4ed8","#64748b","#0c4a6e"],
+        child: ["#fbbf24","#a3e635","#22d3ee","#f472b6","#fb923c","#facc15","#34d399","#67e8f9","#c084fc","#fde047"]
+    };
+    const ageAccents = {
+        "0-18":  ["#22d3ee","#a3e635","#fde047","#f472b6","#c084fc","#67e8f9","#2dd4bf","#fb923c","#818cf8","#fca5a5"],
+        "18-25": ["#8b5cf6","#ec4899","#06b6d4","#f97316","#a855f7","#e11d48","#14b8a6","#fbbf24","#6366f1","#db2777"],
+        "26-35": ["#6366f1","#14b8a6","#f59e0b","#ec4899","#0ea5e9","#8b5cf6","#10b981","#f43f5e","#0284c7","#d946ef"],
+        "36-45": ["#0891b2","#1e40af","#92400e","#dc2626","#0c4a6e","#1e3a5f","#b45309","#9f1239","#164e63","#6b21a8"],
+        "46+":   ["#1e3a5f","#8b7355","#92400e","#475569","#78350f","#5c4a2e","#0c4a6e","#854d0e","#334155","#713f12"]
+    };
+
+    function buildPalette(data) {
+        const moodPalettes = colorPools[data.mood]?.[data.style] || colorPools['energetic']['minimalist'];
+        const basePalette = [...pick(moodPalettes)];
+        const tempCat = data.temp < 15 ? 'cold' : (data.temp < 22 ? 'mild' : 'hot');
+        basePalette[Math.floor(Math.random() * 5)] = pick(tempAccents[tempCat]);
+        basePalette[Math.floor(Math.random() * 5)] = pick(genderAccents[data.gender] || genderAccents['woman']);
+        if (Math.random() < 0.4) basePalette[Math.floor(Math.random() * 5)] = pick(ageAccents[data.age] || ageAccents['18-25']);
+        const seen = new Set();
+        for (let i = 0; i < basePalette.length; i++) {
+            while (seen.has(basePalette[i])) {
+                const pool = [tempAccents[tempCat], genderAccents[data.gender] || genderAccents['woman'], ageAccents[data.age] || ageAccents['18-25']];
+                basePalette[i] = pick(pick(pool));
+            }
+            seen.add(basePalette[i]);
+        }
+        return basePalette;
+    }
+
+    const outfitPool = {
+        cold: {
+            woman: [{top:"Yünlü Oversize Kazak ve Kaşe Kaban",bottom:"Deri Pantolon",shoes:"Topuklu Deri Bot",acc:"Yün Atkı ve Eldiven"},{top:"Balıkçı Yaka Triko ve Uzun Palto",bottom:"Kalın Kumaş Palazzo Pantolon",shoes:"Platform Çizme",acc:"Bere ve Kaşmir Şal"},{top:"Kadife Blazer ve İnce Boğazlı",bottom:"Yüksek Bel Mom Jean",shoes:"Süet Topuklu Bot",acc:"Gold Zincir Kolye"},{top:"Peluş Teddy Coat ve Crop Kazak",bottom:"Fitilli Kadife Pantolon",shoes:"Combat Bot",acc:"Vintage Güneş Gözlüğü"},{top:"Denim Ceket + Kapüşonlu İçlik",bottom:"Siyah Skinny Jean",shoes:"Dr. Martens Tarzı Bot",acc:"Kanvas Çanta"}],
+            man: [{top:"V Yaka Kazak ve Parka",bottom:"Kadife Pantolon",shoes:"Chelsea Bot",acc:"Deri Kol Saati"},{top:"Denim Sherpa Ceket ve Flannel",bottom:"Koyu Slim Jean",shoes:"Deri Bilekte Bot",acc:"Yün Boyunluk"},{top:"Yün Blazer ve Örgü Kazak",bottom:"Chino Pantolon",shoes:"Oxford Ayakkabı",acc:"İpek Mendil"},{top:"Kapitone Yelek ve Sweatshirt",bottom:"Kargo Pantolon",shoes:"Trekking Bot",acc:"Beyzbol Şapka"},{top:"Trençkot ve Slim Fit Gömlek",bottom:"Kumaş Pantolon",shoes:"Loafer",acc:"Kaşmir Atkı"}],
+            child: [{top:"Renkli Sweatshirt ve Puf Mont",bottom:"Eşofman Altı",shoes:"Su Geçirmez Bot",acc:"Polar Bere ve Eldiven"},{top:"Polar Kapüşonlu ve Yağmurluk",bottom:"Kalın Tayt",shoes:"Velcro Spor Ayakkabı",acc:"Boyunluk ve Kulak Bandı"},{top:"Desenli Kazak ve Şişme Yelek",bottom:"Fitilli Pantolon",shoes:"Kışlık Sneaker",acc:"Hayvan Figürlü Eldiven"}]
+        },
+        mild: {
+            woman: [{top:"Şifon Bluz ve Bomber Ceket",bottom:"Mom Jean",shoes:"Beyaz Sneaker",acc:"İnce Gold Bileklik"},{top:"Crop Hırka ve Basic Tişört",bottom:"Pileli Midi Etek",shoes:"Mary Jane Ayakkabı",acc:"Hasır Çanta"},{top:"Oversize Gömlek (Düğmeler Açık)",bottom:"Biker Şort",shoes:"Converse All Star",acc:"Retro Güneş Gözlüğü"},{top:"Triko Yelek ve Pötikareli Gömlek",bottom:"Wide Leg Jean",shoes:"Platform Loafer",acc:"İnci Küpe"},{top:"Saten Bluz ve İnce Blazer",bottom:"Paperbag Bel Pantolon",shoes:"Kitten Heel",acc:"Vintage Broş"}],
+            man: [{top:"Oduncu Gömlek ve Track Jacket",bottom:"Chino Pantolon",shoes:"Loafer",acc:"Akıllı Saat"},{top:"Polo Triko ve Hafif Blazer",bottom:"Slim Fit Jean",shoes:"Süet Sneaker",acc:"Güneş Gözlüğü"},{top:"Henley Tişört ve Hafif Bomber",bottom:"Jogger Pantolon",shoes:"New Balance 574",acc:"Kanvas Kol Çantası"},{top:"Keten Gömlek (Kollar Kıvrık)",bottom:"Bermuda Şort",shoes:"Boat Shoe",acc:"Deri Bileklik"},{top:"Yaka Detaylı Sweatshirt",bottom:"Cargo Pantolon",shoes:"Vans Old Skool",acc:"Snapback Şapka"}],
+            child: [{top:"Uzun Kollu Tişört ve Yelek",bottom:"Kargo Pantolon",shoes:"Spor Ayakkabı",acc:"Sırt Çantası"},{top:"Kapüşonlu Hırka ve Baskılı Tişört",bottom:"Jean Pantolon",shoes:"Velcro Sneaker",acc:"Bere"},{top:"Polo Yaka Tişört",bottom:"Şort",shoes:"Kanvas Ayakkabı",acc:"Kol Saati"}]
+        },
+        hot: {
+            woman: [{top:"Askılı Crop Top",bottom:"Şort Etek",shoes:"Hasır Sandalet",acc:"Sedef Kolye"},{top:"Keten Gömlek (Düğümlü)",bottom:"İspanyol Paça Pantolon",shoes:"Espadril",acc:"Hasır Şapka"},{top:"Off-Shoulder Bluz",bottom:"Culotte Pantolon",shoes:"Gladyatör Sandalet",acc:"Renkli Bileklik Seti"},{top:"Baskılı Kimono ve Askılı İçlik",bottom:"Yırtmaçlı Midi Etek",shoes:"Platform Terlik",acc:"Büyük Çerçeve Gözlük"},{top:"Tığ İşi Halter Top",bottom:"Denim Şort",shoes:"Slides",acc:"Deniz Kabuğu Küpe"}],
+            man: [{top:"Polo Yaka Tişört",bottom:"Bermuda Şort",shoes:"Espadril",acc:"Güneş Gözlüğü"},{top:"Kısa Kollu Keten Gömlek",bottom:"Chino Şort",shoes:"Deri Sandalet",acc:"Hasır Panama Şapka"},{top:"Tank Top ve Açık Hawaii Gömlek",bottom:"Yüzme Şortu",shoes:"Slides",acc:"Su Geçirmez Saat"},{top:"Basic V Yaka Tişört",bottom:"Jogger Şort",shoes:"Mesh Sneaker",acc:"Spor Bileklik"},{top:"Oversize Grafik Tişört",bottom:"Kargo Şort",shoes:"Birkenstock Sandalet",acc:"Retro Gözlük"}],
+            child: [{top:"Askılı Elbise veya Pamuklu Tişört",bottom:"İnce Şort",shoes:"Sandalet",acc:"Güneş Şapkası"},{top:"UV Korumalı Tişört",bottom:"Deniz Şortu",shoes:"Aqua Ayakkabı",acc:"Sporcu Bandı"},{top:"Kolsuz Atlet ve İnce Yelek",bottom:"Pamuklu Şort",shoes:"Crocs",acc:"Güneş Gözlüğü"}]
+        }
+    };
+
+    const tipPool = {
+        energetic:    ["Bugün enerjin çok yüksek! Cesur ve canlı renkleri karıştırmaktan korkma.","Kontrast renkler ve grafik desenlerle dikkat çekici bir kombin yarat!","Spor aksesuarlar ve neon detaylarla enerjini yansıt.","Kalın soled ayakkabılar ve statement parçalar bugün tam sana göre!"],
+        relaxed:      ["Yumuşak kumaşlar ve nötr tonlar bugün en iyi arkadaşın.","Oversize parçalar ve doğal dokularla rahat bir şıklık yakala.","Katmanlar halinde giyinerek hem rahat hem havalı görün.","Bugün az parça, çok stil! Sadelik en büyük lüks."],
+        professional: ["Profesyonel duruşun için temiz ve ütülü bir görünüm şart.","Takım elbise veya blazer ile kendinden emin bir izlenim bırak.","Nötr renkler ve keskin hatlar bugün en güçlü silahın.","Kaliteli bir saat ve deri çanta profesyonel tarzını tamamlar."],
+        romantic:     ["Yumuşak dokular ve pastel tonlarla romantik bir hava yakala.","Çiçekli desenler ve saten kumaşlar bugün mükemmel bir seçim.","İnce aksesuarlar ve feminen kesimlerle zarif bir duruş sergile.","Soft renkler ve dantel detaylar romantik ruh halini yansıtır."]
+    };
+
+    function generateRecommendation(data) {
+        let tempCat = data.temp < 15 ? 'cold' : (data.temp < 22 ? 'mild' : 'hot');
+        const outfitOptions = outfitPool[tempCat][data.gender] || outfitPool[tempCat]['woman'];
+        const outfit = pick(outfitOptions);
+
+        if (data.style === 'streetwear') {
+            outfit.top = pick(["Grafik Baskılı Hoodie","Oversize Band Tişört","Tie-Dye Sweatshirt","Cropped Bomber Ceket"]);
+            outfit.shoes = pick(["Nike Air Force 1","Jordan 1 Retro","Yeezy Boost 350","New Balance 550","Converse Chuck 70"]);
+            outfit.acc = pick(["Snapback Şapka","Crossbody Çanta","Chunky Zincir Kolye","Bucket Hat"]);
+        } else if (data.style === 'classic' && data.mood === 'professional') {
+            outfit.top = pick(["Slim Fit Gömlek ve Blazer","Çizgili Gömlek ve Yelek","Kruvaze Blazer ve Boğazlı"]);
+        } else if (data.style === 'bohemian') {
+            outfit.acc = pick(["El Yapımı Bileklik Seti","Tüy Küpe","Makrome Çanta","Etnik Desen Şal","Ahşap Kolye"]);
+        }
+
+        const chosenPalette = buildPalette(data);
+        const tips = tipPool[data.mood] || tipPool['energetic'];
+        const tip = pick(tips);
+
+        topWear.textContent = outfit.top;
+        bottomWear.textContent = outfit.bottom;
+        shoes.textContent = outfit.shoes;
+        accessories.textContent = outfit.acc;
+        styleTip.textContent = tip;
+
+        colorPalette.innerHTML = '';
+        chosenPalette.forEach(color => {
+            const swatch = document.createElement('div');
+            swatch.className = 'color-swatch';
+            swatch.style.backgroundColor = color;
+            swatch.title = color;
+            colorPalette.appendChild(swatch);
+        });
+
+        formSection.classList.add('hidden');
+        heroSection.classList.add('hidden');
+        resultSection.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+        resultSection.classList.add('hidden');
+        formSection.classList.remove('hidden');
+        heroSection.classList.remove('hidden');
+    });
+
+    initWeather();
+});
+    </script>
+</body>
+</html>
